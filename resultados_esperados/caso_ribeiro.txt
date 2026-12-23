@@ -1,0 +1,2 @@
+SPSR: rota 1-2-3-8-12 (4216 km) | TRNs {'1-2': 7, '2-3': 4, '3-8': 16, '8-12': 14} | total 41 | canais {2} | transceptores 90 | OK
+BLSA: rota 1-2-3-8-12 (4216 km) | TRNs {'1-2': 7, '2-3': 4, '3-8': 16, '8-12': 14} | total 41 | canais {2} | transceptores 90 | OK

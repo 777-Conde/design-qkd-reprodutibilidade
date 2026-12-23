@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "Se usar estes scripts, cite a dissertação e este pacote."
+title: "Design-QKD: pacote de reprodutibilidade (scripts de validação)"
+version: 1.0.0
+date-released: 2026-12-23
+license: MIT
+type: software
+authors:
+  - family-names: Oliveira
+    given-names: Jaidan Lessa
+    affiliation: "Universidade Estadual de Feira de Santana (UEFS)"
+repository-code: "https://github.com/777-Conde/design-qkd-reprodutibilidade"
+url: "https://designqkd.com"
+keywords:
+  - QKD
+  - WDM
+  - planejamento de redes
+  - heurísticas
+  - reprodutibilidade
+preferred-citation:
+  type: thesis
+  thesis-type: "Dissertação de Mestrado"
+  title: "Design-QKD: Software para Planejamento e Análise de Redes QKD sobre Infraestrutura Óptica"
+  authors:
+    - family-names: Oliveira
+      given-names: Jaidan Lessa
+  institution:
+    name: "Universidade Estadual de Feira de Santana (UEFS), Programa de Pós-Graduação em Ciência da Computação"
+  year: 2027

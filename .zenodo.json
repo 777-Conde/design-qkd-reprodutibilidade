@@ -1,0 +1,17 @@
+{
+  "upload_type": "software",
+  "title": "Design-QKD: pacote de reprodutibilidade (scripts de validação)",
+  "creators": [
+    {
+      "name": "Oliveira, Jaidan Lessa",
+      "affiliation": "Universidade Estadual de Feira de Santana (UEFS)"
+    }
+  ],
+  "description": "Scripts em Python que reproduzem os resultados do Capítulo 5 da dissertação de mestrado \"Design-QKD: Software para Planejamento e Análise de Redes QKD sobre Infraestrutura Óptica\" (PGCC/UEFS). Os scripts não contêm o código da plataforma: montam os cenários com sementes fixas, chamam a API pública do Design-QKD (https://designqkd.com) e recalculam as métricas a partir da resposta.",
+  "license": "MIT",
+  "language": "por",
+  "keywords": ["QKD", "WDM", "planejamento de redes", "heurísticas", "reprodutibilidade"],
+  "related_identifiers": [
+    {"identifier": "https://designqkd.com", "relation": "isSupplementTo", "resource_type": "software"}
+  ]
+}
