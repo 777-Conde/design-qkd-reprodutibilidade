@@ -16,7 +16,7 @@ Como as sementes são fixas, os resultados numéricos (rotas, TRNs, canais, tran
 | `scripts/caso_ribeiro.py` | Tabelas 5.1 e 5.2 (validação contra o ILP de Ribeiro et al.) |
 | `scripts/grafico4_matrizes.py` | Seção 5.2 e Tabela 5.3 (120 simulações de consistência) |
 | `scripts/capex_topologias.py` | Tabela 5.5 (100 matrizes: TRNs, transceptores, pico e CAPEX). Com `--desvio`, também o Apêndice C |
-| `scripts/spsr_vs_blsa.py` | Seções 5.3 e 5.5 (casos individuais e tempos). Com `--sinteticas`, também as Tabelas 5.4 e 5.6 (redes de 20, 50 e 100 nós) |
+| `scripts/spsr_vs_blsa.py` | Seções 5.3, 5.4 e 5.5 (casos individuais, exemplos de matrizes e tempos). Com `--sinteticas`, também as Tabelas 5.4 e 5.6 (redes de 20, 50 e 100 nós) |
 | `scripts/comum.py` | Funções comuns (leitura das topologias e chamada à API) |
 | `scripts/topologias/` | As 10 topologias de referência (as mesmas da plataforma) |
 | `resultados_esperados/` | Saídas obtidas em 02/12/2026 com a API publicada (a de `--desvio`, em 03/12) |
@@ -35,7 +35,7 @@ python caso_ribeiro.py                 # ~10 s   Tabelas 5.1 e 5.2
 python capex_topologias.py             # ~1 min  Tabela 5.5
 python capex_topologias.py --desvio    # ~1 min  Apêndice C
 python grafico4_matrizes.py            # ~2 min  Seção 5.2 e Tabela 5.3
-python spsr_vs_blsa.py                 # ~1 min  Seções 5.3 e 5.5
+python spsr_vs_blsa.py                 # ~1 min  Seções 5.3, 5.4 e 5.5
 python spsr_vs_blsa.py --sinteticas    # ~1 min  Tabelas 5.4 e 5.6
 ```
 
