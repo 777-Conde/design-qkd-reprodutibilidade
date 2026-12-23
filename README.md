@@ -89,4 +89,4 @@ Os scripts estão sob a licença MIT (arquivo `LICENSE`). A licença cobre apena
 
 Oliveira, J. L. *Design-QKD: Software para Planejamento e Análise de Redes QKD sobre Infraestrutura Óptica*. Dissertação (Mestrado em Ciência da Computação), Universidade Estadual de Feira de Santana, 2027.
 
-DOI deste pacote (Zenodo): *a preencher depois da primeira release*.
+DOI deste pacote (Zenodo, versão v1.0.0): [10.5281/zenodo.25567031](https://doi.org/10.5281/zenodo.25567031)

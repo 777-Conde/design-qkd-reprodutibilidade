@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "Se usar estes scripts, cite a dissertação e este pacote."
 title: "Design-QKD: pacote de reprodutibilidade (scripts de validação)"
 version: 1.0.0
+doi: 10.5281/zenodo.25567031
 date-released: 2026-12-23
 license: MIT
 type: software
