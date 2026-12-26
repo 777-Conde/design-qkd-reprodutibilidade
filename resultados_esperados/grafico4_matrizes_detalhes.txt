@@ -1,0 +1,128 @@
+Total de TRNs na rede: valor da plataforma x equação da dissertação, com D e SKR diferentes em cada enlace
+S = SPSR-Q (caminho mais curto) | B = BLSA-Q (balanceamento de carga) | S / B = valor de cada uma
+
+CENÁRIOS (plataforma = equação, quando os dois valores são iguais)
+Rede            Semente  Pares  Conversão  Demandas   S: plataf. / eq.   B: plataf. / eq.
+Rede de 6 nós         0    30%        não        14            18 / 18            16 / 16
+Rede de 6 nós         0    30%        sim        10            12 / 12            16 / 16
+Rede de 6 nós         0   100%        não        30            22 / 22            22 / 22
+Rede de 6 nós         0   100%        sim        30            20 / 20            20 / 20
+Rede de 6 nós         1    30%        não        13            10 / 10            13 / 13
+Rede de 6 nós         1    30%        sim        10            10 / 10            12 / 12
+Rede de 6 nós         1   100%        não        30            18 / 18            18 / 18
+Rede de 6 nós         1   100%        sim        30            18 / 18            18 / 18
+Rede de 6 nós         2    30%        não         7            15 / 15            17 / 17
+Rede de 6 nós         2    30%        sim        14            16 / 16            18 / 18
+Rede de 6 nós         2   100%        não        30            20 / 20            20 / 20
+Rede de 6 nós         2   100%        sim        30            18 / 18            18 / 18
+Abilene               0    30%        não        34          265 / 265          273 / 273
+Abilene               0    30%        sim        38          358 / 358          386 / 386
+Abilene               0   100%        não       110          316 / 316          316 / 316
+Abilene               0   100%        sim       110          358 / 358          358 / 358
+Abilene               1    30%        não        36          308 / 308          332 / 332
+Abilene               1    30%        sim        31          333 / 333          352 / 352
+Abilene               1   100%        não       110          326 / 326          326 / 326
+Abilene               1   100%        sim       110          360 / 360          360 / 360
+Abilene               2    30%        não        31          283 / 283          328 / 328
+Abilene               2    30%        sim        35          318 / 318          318 / 318
+Abilene               2   100%        não       110          350 / 350          350 / 350
+Abilene               2   100%        sim       110          314 / 314          314 / 314
+Deutsche              0    30%        não        56            78 / 78            98 / 98
+Deutsche              0    30%        sim        50            81 / 81            92 / 92
+Deutsche              0   100%        não       182            94 / 94            94 / 94
+Deutsche              0   100%        sim       182            90 / 90            90 / 90
+Deutsche              1    30%        não        54            75 / 75            90 / 90
+Deutsche              1    30%        sim        53            79 / 79            85 / 85
+Deutsche              1   100%        não       182            90 / 90            90 / 90
+Deutsche              1   100%        sim       182            96 / 96            96 / 96
+Deutsche              2    30%        não        56            86 / 86          101 / 101
+Deutsche              2    30%        sim        43            80 / 80            95 / 95
+Deutsche              2   100%        não       182            96 / 96            96 / 96
+Deutsche              2   100%        sim       182            98 / 98            98 / 98
+EON                   0    30%        não        98          553 / 553          742 / 742
+EON                   0    30%        sim        92          704 / 704          835 / 835
+EON                   0   100%        não       342          782 / 782          872 / 872
+EON                   0   100%        sim       342          754 / 754          858 / 858
+EON                   1    30%        não       104          698 / 698          829 / 829
+EON                   1    30%        sim        91          721 / 721          856 / 856
+EON                   1   100%        não       342          778 / 778          866 / 866
+EON                   1   100%        sim       342          772 / 772          840 / 840
+EON                   2    30%        não       111          794 / 794          892 / 892
+EON                   2    30%        sim        98          652 / 652          760 / 760
+EON                   2   100%        não       342          762 / 762          852 / 852
+EON                   2   100%        sim       342          734 / 734          820 / 820
+Finlândia             0    30%        não        39          134 / 134          163 / 163
+Finlândia             0    30%        sim        57          163 / 163          168 / 168
+Finlândia             0   100%        não       132          146 / 146          160 / 160
+Finlândia             0   100%        sim       132          148 / 148          166 / 166
+Finlândia             1    30%        não        36          132 / 132          163 / 163
+Finlândia             1    30%        sim        45          135 / 135          166 / 166
+Finlândia             1   100%        não       132          158 / 158          158 / 158
+Finlândia             1   100%        sim       132          156 / 156          156 / 156
+Finlândia             2    30%        não        38          135 / 135          168 / 168
+Finlândia             2    30%        sim        39          142 / 142          171 / 171
+Finlândia             2   100%        não       132          160 / 160          178 / 178
+Finlândia             2   100%        sim       132          176 / 176          176 / 176
+Japão                 0    30%        não        23              9 / 9            12 / 12
+Japão                 0    30%        sim        29              5 / 5              7 / 7
+Japão                 0   100%        não        90              6 / 6              6 / 6
+Japão                 0   100%        sim        90            10 / 10            10 / 10
+Japão                 1    30%        não        29              5 / 5              6 / 6
+Japão                 1    30%        sim        21              7 / 7              8 / 8
+Japão                 1   100%        não        90              6 / 6              6 / 6
+Japão                 1   100%        sim        90            10 / 10            10 / 10
+Japão                 2    30%        não        26            13 / 13            13 / 13
+Japão                 2    30%        sim        29              6 / 6              6 / 6
+Japão                 2   100%        não        90            12 / 12            12 / 12
+Japão                 2   100%        sim        90            12 / 12            12 / 12
+NSFNet                0    30%        não        62          484 / 484          544 / 544
+NSFNet                0    30%        sim        48          515 / 515          562 / 562
+NSFNet                0   100%        não       182          602 / 602          602 / 602
+NSFNet                0   100%        sim       182          600 / 600          600 / 600
+NSFNet                1    30%        não        51          566 / 566          592 / 592
+NSFNet                1    30%        sim        55          560 / 560          630 / 630
+NSFNet                1   100%        não       182          596 / 596          596 / 596
+NSFNet                1   100%        sim       182          566 / 566          566 / 566
+NSFNet                2    30%        não        68          533 / 533          582 / 582
+NSFNet                2    30%        sim        55          607 / 607          618 / 618
+NSFNet                2   100%        não       182          644 / 644          644 / 644
+NSFNet                2   100%        sim       182          576 / 576          576 / 576
+Pan European          0    30%        não        35          189 / 189          289 / 289
+Pan European          0    30%        sim        27          170 / 170          298 / 298
+Pan European          0   100%        não       110          346 / 346          378 / 378
+Pan European          0   100%        sim       110          322 / 322          356 / 356
+Pan European          1    30%        não        23          162 / 162          249 / 249
+Pan European          1    30%        sim        22          159 / 159          218 / 218
+Pan European          1   100%        não       110          342 / 342          378 / 378
+Pan European          1   100%        sim       110          358 / 358          410 / 410
+Pan European          2    30%        não        27          141 / 141          235 / 235
+Pan European          2    30%        sim        25          178 / 178          232 / 232
+Pan European          2   100%        não       110          314 / 314          344 / 344
+Pan European          2   100%        sim       110          348 / 348          390 / 390
+USANet                0    30%        não       174        1045 / 1045        1088 / 1088
+USANet                0    30%        sim       162        1104 / 1104        1132 / 1132
+USANet                0   100%        não       552        1104 / 1104        1104 / 1104
+USANet                0   100%        sim       552        1100 / 1100        1100 / 1100
+USANet                1    30%        não       170        1079 / 1079        1122 / 1122
+USANet                1    30%        sim       164        1013 / 1013        1062 / 1062
+USANet                1   100%        não       552        1082 / 1082        1082 / 1082
+USANet                1   100%        sim       552        1100 / 1100        1100 / 1100
+USANet                2    30%        não       158          990 / 990        1026 / 1026
+USANet                2    30%        sim       169        1068 / 1068        1098 / 1098
+USANet                2   100%        não       552        1176 / 1176        1176 / 1176
+USANet                2   100%        sim       552        1034 / 1034        1034 / 1034
+Brasileira            0    30%        não        34          409 / 409          515 / 515
+Brasileira            0    30%        sim        38          453 / 453          484 / 484
+Brasileira            0   100%        não       132          502 / 502          502 / 502
+Brasileira            0   100%        sim       132          488 / 488          488 / 488
+Brasileira            1    30%        não        47          467 / 467          530 / 530
+Brasileira            1    30%        sim        39          434 / 434          500 / 500
+Brasileira            1   100%        não       132          518 / 518          518 / 518
+Brasileira            1   100%        sim       132          564 / 564          564 / 564
+Brasileira            2    30%        não        39          408 / 408          454 / 454
+Brasileira            2    30%        sim        39          349 / 349          472 / 472
+Brasileira            2   100%        não       132          518 / 518          518 / 518
+Brasileira            2   100%        sim       132          552 / 552          552 / 552
+
+Cenários: 120 | Divergências entre a plataforma e a equação: 0 | S e B com totais diferentes entre si: 72
+S e B podem ter totais diferentes entre si porque usam enlaces diferentes. Isso não é erro.

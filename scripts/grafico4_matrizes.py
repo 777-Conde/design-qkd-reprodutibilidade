@@ -1,11 +1,12 @@
 """Confere se o gráfico 4 (total de TRNs na rede) bate com a equação de TRNs em todas as topologias,
 com as três matrizes preenchidas (demanda, SKR e D por enlace), com e sem conversão de comprimento de onda.
-Uso: python grafico4_matrizes.py [sementes]   (padrão: 3)"""
+Mostra um resumo por rede. Com --detalhes, mostra também cada cenário.
+Uso: python grafico4_matrizes.py [sementes] [--detalhes]   (padrão: 3 sementes)"""
 import itertools
 import random
 import sys
 
-from comum import (carregar_topologia, listar_topologias, matriz_para_objeto, simular,
+from comum import (LEGENDA, NOMES, carregar_topologia, listar_topologias, matriz_para_objeto, simular,
                    total_grafico4, trns_esperados)
 
 
@@ -17,30 +18,60 @@ def matriz_por_enlace(nos_ord, enlaces, lo, hi, rng):
     return m
 
 
-sementes = int(sys.argv[1]) if len(sys.argv) > 1 else 3
-falhas, diferentes, total = [], 0, 0
-print(f"{'Topologia':<12}{'seed':>5}{'dens':>6}{'conv':>6}{'rotas':>7}{'SPSR graf/eq':>15}{'BLSA graf/eq':>15}")
+argumentos = [a for a in sys.argv[1:] if not a.startswith("--")]
+detalhes = "--detalhes" in sys.argv[1:]
+sementes = int(argumentos[0]) if argumentos else 3
+DENSIDADES = (0.3, 1.0)
+falhas, resumo, total = [], [], 0
+print("Total de TRNs na rede: valor da plataforma x equação da dissertação, com D e SKR diferentes em cada enlace")
+print(LEGENDA)
+if detalhes:
+    print("\nCENÁRIOS (plataforma = equação, quando os dois valores são iguais)")
+    print(f"{'Rede':<15}{'Semente':>8}{'Pares':>7}{'Conversão':>11}{'Demandas':>10}{'S: plataf. / eq.':>19}{'B: plataf. / eq.':>19}")
+else:
+    print(f"\n{'Rede':<15}{'Cenários':>9}{'Divergências':>14}{'S e B diferentes,':>20}{'S e B diferentes,':>20}")
+    print(f"{'':<15}{'':>9}{'da equação':>14}{'30% dos pares':>20}{'todos os pares':>20}")
+
+
+def linha_resumo(nome, cenarios, divergencias, dif):
+    n = cenarios // len(DENSIDADES)
+    return (f"{nome:<15}{cenarios:>9}{divergencias:>14}" + "".join(f"{f'{dif[d]} de {n}':>20}" for d in DENSIDADES))
+
+
 for arq in listar_topologias():
     nos, enlaces = carregar_topologia(arq)
     nos_ord = sorted(nos, key=int)
-    for seed, dens, conv in itertools.product(range(sementes), (0.3, 1.0), (False, True)):
+    n_rede, falhas_antes, dif = 0, len(falhas), dict.fromkeys(DENSIDADES, 0)
+    for seed, dens, conv in itertools.product(range(sementes), DENSIDADES, (False, True)):
         rng = random.Random(f"{arq}{seed}{dens}{conv}")
         rotas = [(a, b, rng.randint(50, 100)) for a, b in itertools.permutations(nos_ord, 2) if rng.random() < dens]
         m_skr = matriz_para_objeto(matriz_por_enlace(nos_ord, enlaces, 50, 100, rng), nos_ord)
         m_d = matriz_para_objeto(matriz_por_enlace(nos_ord, enlaces, 50, 100, rng), nos_ord)
         res = simular(nos, enlaces, rotas, conversao=conv, matriz_skr=m_skr, matriz_d=m_d)
-        linha = []
+        totais, linha = [], []
         for h in ("spsr", "blsa"):
             graf = total_grafico4(res[h]["per_link_metrics"])
             esp, esp_enlaces = trns_esperados(res[h]["routes"], enlaces, matriz_d=m_d)
             back = {m["link"]: m["trns"] for m in res[h]["per_link_metrics"]}
             if graf != esp or back != esp_enlaces:
                 falhas.append((arq, seed, dens, conv, h, graf, esp))
+            totais.append(graf)
             linha.append(f"{graf} / {esp}")
-        total += 1
-        diferentes += linha[0].split(" /")[0] != linha[1].split(" /")[0]
-        print(f"{arq[:-4]:<12}{seed:>5}{dens:>6}{str(conv):>6}{len(rotas):>7}{linha[0]:>15}{linha[1]:>15}")
+        n_rede += 1
+        dif[dens] += totais[0] != totais[1]
+        if detalhes:
+            print(f"{NOMES[arq[:-4]]:<15}{seed:>8}{f'{dens:.0%}':>7}{'sim' if conv else 'não':>11}{len(rotas):>10}"
+                  f"{linha[0]:>19}{linha[1]:>19}", flush=True)
+    total += n_rede
+    resumo.append((NOMES[arq[:-4]], n_rede, len(falhas) - falhas_antes, dif))
+    if not detalhes:
+        print(linha_resumo(*resumo[-1]), flush=True)
 
-print(f"\nCenarios: {total} | divergencias grafico x equacao: {len(falhas)} | SPSR != BLSA: {diferentes}")
+soma = {d: sum(r[3][d] for r in resumo) for d in DENSIDADES}
+if not detalhes:
+    print(linha_resumo("Total", total, len(falhas), soma))
+print(f"\nCenários: {total} | Divergências entre a plataforma e a equação: {len(falhas)} | "
+      f"S e B com totais diferentes entre si: {sum(soma.values())}")
+print("S e B podem ter totais diferentes entre si porque usam enlaces diferentes. Isso não é erro.")
 for f in falhas[:10]:
     print("FALHA:", f)

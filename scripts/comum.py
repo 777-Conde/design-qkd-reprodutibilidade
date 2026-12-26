@@ -9,6 +9,11 @@ import requests
 API = os.environ.get("DESIGNQKD_API", "https://mestrado-backend.vercel.app") + "/api/calculate-demand-matrix"
 # As dez topologias de referência usadas na dissertação ficam na pasta "topologias", ao lado dos scripts.
 TOPOLOGIAS = Path(__file__).resolve().parent / "topologias"
+# Nomes das topologias como na dissertação.
+NOMES = {"6nos": "Rede de 6 nós", "Japan": "Japão", "Abilene": "Abilene", "PAN EURO": "Pan European",
+         "brazilian": "Brasileira", "Finland": "Finlândia", "Deutsche": "Deutsche",
+         "NSFNet": "NSFNet", "EON": "EON", "USANet": "USANet"}
+LEGENDA = "S = SPSR-Q (caminho mais curto) | B = BLSA-Q (balanceamento de carga) | S / B = valor de cada uma"
 
 
 def carregar_topologia(nome):

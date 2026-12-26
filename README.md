@@ -19,7 +19,7 @@ Como as sementes são fixas, os resultados numéricos (rotas, TRNs, canais, tran
 | `scripts/spsr_vs_blsa.py` | Seções 5.3, 5.4 e 5.5 (casos individuais, exemplos de matrizes e tempos). Com `--sinteticas`, também as Tabelas 5.4 e 5.6 (redes de 20, 50 e 100 nós) |
 | `scripts/comum.py` | Funções comuns (leitura das topologias e chamada à API) |
 | `scripts/topologias/` | As 10 topologias de referência (as mesmas da plataforma) |
-| `resultados_esperados/` | Saídas obtidas em 02/12/2026 com a API publicada (a de `--desvio`, em 03/12) |
+| `resultados_esperados/` | Saídas obtidas em 26/12/2026 com a API publicada |
 
 ## Requisitos
 
@@ -63,41 +63,51 @@ cd scripts
 python caso_ribeiro.py
 ```
 
-Devem aparecer duas linhas, uma para cada heurística, terminadas em `OK`.
+Deve aparecer uma tabela que compara o Design-QKD com a solução ótima do ILP, com `OK` na linha "Situação".
 
-**4. Rodar os demais, em qualquer ordem,** e comparar cada saída com o arquivo correspondente de `resultados_esperados/`.
+**4. Rodar os demais.** Cada saída deve ser igual ao arquivo indicado de `resultados_esperados/`, com exceção dos tempos do `spsr_vs_blsa.py`.
 
-| Comando | Tempo aproximado | Reproduz | Resultado esperado |
+### Essencial (cerca de 2 minutos)
+
+Mostra que a plataforma coincide com o ILP de referência e reproduz o resultado principal da dissertação.
+
+| Comando | Tempo | Reproduz | Resultado esperado |
 |---|---|---|---|
 | `python caso_ribeiro.py` | 10 s | Tabelas 5.1 e 5.2 | `caso_ribeiro.txt` |
 | `python capex_topologias.py` | 1 min | Tabela 5.5 | `capex_topologias.txt` |
+
+### Completo (mais 5 minutos)
+
+Para conferir as demais tabelas.
+
+| Comando | Tempo | Reproduz | Resultado esperado |
+|---|---|---|---|
 | `python capex_topologias.py --desvio` | 1 min | Apêndice C | `capex_topologias_desvio.txt` |
 | `python grafico4_matrizes.py` | 2 min | Seção 5.2 e Tabela 5.3 | `grafico4_matrizes.txt` |
 | `python spsr_vs_blsa.py` | 1 min | Seções 5.3, 5.4 e 5.5 | `spsr_vs_blsa_referencia.txt` |
 | `python spsr_vs_blsa.py --sinteticas` | 1 min | Tabelas 5.4 e 5.6 | `spsr_vs_blsa_sinteticas.txt` |
 
-O `capex_topologias.py` e o `capex_topologias.py --desvio` só mostram a tabela no fim. Até lá, a tela fica parada, e isso é normal.
+### Opções
 
-As saídas devem ser iguais às esperadas, com exceção da coluna de tempo do `spsr_vs_blsa.py`. Para os tempos com a mediana de cinco execuções, como na dissertação, acrescente `--repeticoes 5` a esse script. Leva cerca de cinco vezes mais.
+| Opção | Script | O que faz |
+|---|---|---|
+| `--detalhes` | `grafico4_matrizes.py` | Mostra os 120 cenários, um a um (`grafico4_matrizes_detalhes.txt`) |
+| `--latex` | `capex_topologias.py` | Acrescenta as linhas da tabela em LaTeX |
+| `--repeticoes 5` | `spsr_vs_blsa.py` | Mede o tempo pela mediana de cinco execuções, como na dissertação. Leva cerca de cinco vezes mais |
 
 ## O que conferir
 
-- **`caso_ribeiro.py`:** SPSR-Q e BLSA-Q dão a rota 1-2-3-8-12, TRNs 7/4/16/14 (total 41), 2 canais, 90 transceptores e "OK". O ILP de Ribeiro et al. reporta 84 transceptores. A diferença é explicada na Seção 5.1.
-- **`capex_topologias.py`:**
-  - redução média do pico de 27,9%;
-  - acréscimo médio de CAPEX de 11,1%;
-  - transceptores entre 84,3% e 94,5% do CAPEX;
-  - CAPEX maior em 97 das 100 matrizes, igual em 3 e menor em 0.
-  - Antes da tabela, o próprio script confere o CAPEX da Tabela 5.2 (US$ 4.847.456).
-- **`capex_topologias.py --desvio`:** entre as topologias, a redução do pico é de 27,9% (desvio de 11,9) e o acréscimo de CAPEX é de 11,1% (desvio de 3,1), além das linhas da Tabela C.1.
-- **`grafico4_matrizes.py`:** a última linha deve ser `Cenarios: 120 | divergencias grafico x equacao: 0 | SPSR != BLSA: 72`.
-- **`spsr_vs_blsa.py`:**
-  - TRN rede S/B: PAN EURO 100% = 228/256, EON 100% = 524/582, USANet 30% = 757/753;
-  - pico do Japan 100% = 22/24.
-- **`spsr_vs_blsa.py --sinteticas`:**
-  - TRNs: sint-20 5% = 97/111, sint-50 2% = 160/190, sint-100 1% = 172/200;
-  - pico: sint-20 100% = 154/128, sint-100 30% = 972/974.
-- **Tempos:** compare a ordem de grandeza e a relação entre as heurísticas (a BLSA-Q é mais lenta), não os valores exatos.
+Em todas as saídas, **S** é a SPSR-Q e **B** é a BLSA-Q. "S / B" mostra o valor de cada uma, não uma divisão.
+
+- **`caso_ribeiro.py`:** rota 1-2-3-8-12, 41 TRNs, 2 canais e `OK` nas duas heurísticas. São 90 transceptores, contra 84 do ILP, diferença explicada na Seção 5.1.
+- **`capex_topologias.py`:** redução média do pico de 27,9% e aumento médio do CAPEX de 11,1%. Antes da tabela, o script confere o CAPEX da Tabela 5.2 (US$ 4.847.456).
+- **`capex_topologias.py --desvio`:** desvio entre as redes de 11,9 pontos percentuais na redução do pico e de 3,1 no aumento do CAPEX.
+- **`grafico4_matrizes.py`:** 120 cenários, 0 divergências e 72 com totais diferentes entre S e B.
+- **`spsr_vs_blsa.py`:** na USANet com 30% dos pares, a BLSA-Q usa menos TRNs (757 / 753). No Japão com 100%, ela aumenta o pico (22 / 24). São exemplos de que as tendências gerais têm exceções.
+- **`spsr_vs_blsa.py --sinteticas`:** na rede de 100 nós com 30% dos pares, o pico é praticamente igual (972 / 974).
+- **Tempos:** compare a ordem de grandeza, não os valores exatos. Em redes pequenas, a internet pesa mais que o cálculo.
+
+**Como a média é calculada.** No `capex_topologias.py`, primeiro se tira a média das 10 matrizes de cada rede e, depois, a média simples das 10 redes, todas com o mesmo peso. Com `--desvio`, a segunda tabela calcula o percentual em cada matriz antes de tirar a média, e por isso os valores podem diferir um pouco.
 
 ## Se a API estiver fora do ar
 
@@ -129,6 +139,7 @@ $env:DESIGNQKD_API="http://127.0.0.1:8000"        # PowerShell
 - A API não armazena os pedidos recebidos. Os cenários são gerados localmente pelos scripts.
 - Os arquivos de `resultados_esperados/` vêm de uma execução por heurística, sem `--repeticoes`. Por isso, os tempos ali diferem dos da dissertação, que usou a mediana de cinco execuções.
 - Desde 02/12/2026, a SPSR-Q e a BLSA-Q usam a mesma regra de desempate entre caminhos de mesma distância (menos segmentos, depois a sequência de nós), descrita na Seção 3.4. Os números acima já correspondem a essa versão.
+- A versão 1.1.0 mudou apenas a apresentação das saídas e este README. Os resultados numéricos são os mesmos da versão 1.0.0.
 
 ## Siglas e termos
 
@@ -172,4 +183,4 @@ Os scripts estão sob a licença MIT (arquivo `LICENSE`). A licença cobre apena
 
 Oliveira, J. L. *Design-QKD: Software para Planejamento e Análise de Redes QKD sobre Infraestrutura Óptica*. Dissertação (Mestrado em Ciência da Computação), Universidade Estadual de Feira de Santana, 2027.
 
-DOI deste pacote (Zenodo, versão v1.0.0): [10.5281/zenodo.25567031](https://doi.org/10.5281/zenodo.25567031)
+DOI deste pacote no Zenodo, que leva sempre à versão mais recente: [10.5281/zenodo.25567030](https://doi.org/10.5281/zenodo.25567030)

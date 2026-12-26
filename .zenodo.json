@@ -7,7 +7,7 @@
       "affiliation": "Universidade Estadual de Feira de Santana (UEFS)"
     }
   ],
-  "description": "Scripts em Python que reproduzem os resultados do Capítulo 5 da dissertação de mestrado \"Design-QKD: Software para Planejamento e Análise de Redes QKD sobre Infraestrutura Óptica\" (PGCC/UEFS). Os scripts não contêm o código da plataforma: montam os cenários com sementes fixas, chamam a API pública do Design-QKD (https://designqkd.com) e recalculam as métricas a partir da resposta.",
+  "description": "Scripts em Python que reproduzem os resultados do Capítulo 5 da dissertação de mestrado \"Design-QKD: Software para Planejamento e Análise de Redes QKD sobre Infraestrutura Óptica\" (PGCC/UEFS). Os scripts não contêm o código da plataforma: montam os cenários com sementes fixas, chamam a API pública do Design-QKD (https://designqkd.com) e, a partir da resposta, somam os totais, obtêm o pico de canais e calculam o CAPEX. Um dos scripts também recalcula os TRNs pela equação da dissertação.",
   "license": "MIT",
   "language": "por",
   "keywords": ["QKD", "WDM", "planejamento de redes", "heurísticas", "reprodutibilidade"],
