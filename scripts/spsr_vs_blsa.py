@@ -4,7 +4,7 @@ Colunas: enlaces da rede, rotas desviadas pelo BLSA-Q, TRNs na rede (gráfico 4)
 das rotas, transceptores, pico de canais WDM num enlace e tempo de resposta de cada heurística
 (medido no cliente, uma chamada à API por heurística; Tabelas 5.4 e 5.6 da dissertação).
 Com --repeticoes N, cada heurística é chamada N vezes e o tempo informado é a mediana; os resultados
-não mudam entre as chamadas (sementes fixas). Para medir a plataforma publicada, defina DESIGNQKD_API.
+não mudam entre as chamadas (sementes fixas). Por padrão, mede a API publicada; para outra, defina DESIGNQKD_API.
 Uso: python spsr_vs_blsa.py [--sinteticas] [--repeticoes N]"""
 import itertools
 import math
