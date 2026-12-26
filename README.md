@@ -2,7 +2,7 @@
 
 Scripts que reproduzem os resultados do Capítulo 5 da dissertação de mestrado **"Design-QKD: Software para Planejamento e Análise de Redes QKD sobre Infraestrutura Óptica"** (PGCC/UEFS, 2027), de Jaidan Lessa Oliveira. Ver o Apêndice B da dissertação.
 
-Os scripts **não contêm o código da plataforma**. Cada um monta os cenários (topologia, demandas, parâmetros D e SKR, com sementes aleatórias fixas) e envia à API pública do Design-QKD o mesmo pedido que a interface web envia ao clicar em "Calcular". As rotas, os canais, os transceptores e os TRNs de cada enlace vêm da resposta da API. A partir dela, os scripts somam os totais, obtêm o pico de canais e calculam o CAPEX. O `grafico4_matrizes.py` também recalcula os TRNs pela equação da dissertação e compara com os valores da API, e o `caso_ribeiro.py` compara a resposta com a solução do ILP de Ribeiro et al.
+Os scripts **não contêm o código da plataforma**. Cada um monta os cenários (topologia, demandas, parâmetros D e SKR, com sementes aleatórias fixas) e envia à API pública do Design-QKD o mesmo pedido que a interface web envia ao clicar em "Calcular". As rotas, os canais, os transceptores e os TRNs de cada enlace vêm da resposta da API. A partir dela, os scripts somam os totais, obtêm o pico de canais e calculam o CAPEX. O `grafico4_matrizes.py` também recalcula os TRNs, os canais e os transceptores pelas equações da dissertação e compara com os valores da API, e o `caso_ribeiro.py` compara a resposta com a solução do ILP de Ribeiro et al.
 
 Como as sementes são fixas, os resultados numéricos (rotas, TRNs, canais, transceptores e CAPEX) são **idênticos** aos da dissertação. Só os tempos variam, porque dependem do computador, da internet e da carga do servidor.
 
@@ -102,7 +102,7 @@ Em todas as saídas, **S** é a SPSR-Q e **B** é a BLSA-Q. "S / B" mostra o val
 - **`caso_ribeiro.py`:** rota 1-2-3-8-12, 41 TRNs, 2 canais e `OK` nas duas heurísticas. São 90 transceptores, contra 84 do ILP, diferença explicada na Seção 5.1.
 - **`capex_topologias.py`:** redução média do pico de 27,9% e aumento médio do CAPEX de 11,1%. Antes da tabela, o script confere o CAPEX da Tabela 5.2 (US$ 4.847.456).
 - **`capex_topologias.py --desvio`:** desvio entre as redes de 11,9 pontos percentuais na redução do pico e de 3,1 no aumento do CAPEX.
-- **`grafico4_matrizes.py`:** 120 cenários, 0 divergências e 72 com totais diferentes entre S e B.
+- **`grafico4_matrizes.py`:** 120 cenários, 28.986 rotas conferidas (canais, transceptores e TRNs), 0 divergências e 72 cenários com totais de TRNs diferentes entre S e B.
 - **`spsr_vs_blsa.py`:** na USANet com 30% dos pares, a BLSA-Q usa menos TRNs (757 / 753). No Japão com 100%, ela aumenta o pico (22 / 24). São exemplos de que as tendências gerais têm exceções.
 - **`spsr_vs_blsa.py --sinteticas`:** na rede de 100 nós com 30% dos pares, o pico é praticamente igual (972 / 974).
 - **Tempos:** compare a ordem de grandeza, não os valores exatos. Em redes pequenas, a internet pesa mais que o cálculo.

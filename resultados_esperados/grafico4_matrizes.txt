@@ -1,19 +1,21 @@
-Total de TRNs na rede: valor da plataforma x equação da dissertação, com D e SKR diferentes em cada enlace
+Valores da plataforma x equações da dissertação, com D e SKR diferentes em cada enlace
+Conferidos: total de TRNs na rede e, em cada rota, canais, transceptores e TRNs
 S = SPSR-Q (caminho mais curto) | B = BLSA-Q (balanceamento de carga) | S / B = valor de cada uma
 
-Rede            Cenários  Divergências   S e B diferentes,   S e B diferentes,
-                            da equação       30% dos pares      todos os pares
-Rede de 6 nós         12             0              6 de 6              0 de 6
-Abilene               12             0              5 de 6              0 de 6
-Deutsche              12             0              6 de 6              0 de 6
-EON                   12             0              6 de 6              6 de 6
-Finlândia             12             0              6 de 6              3 de 6
-Japão                 12             0              4 de 6              0 de 6
-NSFNet                12             0              6 de 6              0 de 6
-Pan European          12             0              6 de 6              6 de 6
-USANet                12             0              6 de 6              0 de 6
-Brasileira            12             0              6 de 6              0 de 6
-Total                120             0            57 de 60            15 de 60
+Rede            Cenários   Rotas  Divergências   S e B diferentes,   S e B diferentes,
+                                  das equações       30% dos pares      todos os pares
+Rede de 6 nós         12     496             0              6 de 6              0 de 6
+Abilene               12    1730             0              5 de 6              0 de 6
+Deutsche              12    2808             0              6 de 6              0 de 6
+EON                   12    5292             0              6 de 6              6 de 6
+Finlândia             12    2092             0              6 de 6              3 de 6
+Japão                 12    1394             0              4 de 6              0 de 6
+NSFNet                12    2862             0              6 de 6              0 de 6
+Pan European          12    1638             0              6 de 6              6 de 6
+USANet                12    8618             0              6 de 6              0 de 6
+Brasileira            12    2056             0              6 de 6              0 de 6
+Total                120   28986             0            57 de 60            15 de 60
 
-Cenários: 120 | Divergências entre a plataforma e a equação: 0 | S e B com totais diferentes entre si: 72
+Cenários: 120 | Rotas conferidas: 28986 | Divergências entre a plataforma e as equações: 0
+Cenários em que S e B têm totais de TRNs diferentes entre si: 72
 S e B podem ter totais diferentes entre si porque usam enlaces diferentes. Isso não é erro.

@@ -86,3 +86,22 @@ def trns_esperados(rotas_resultado, enlaces, D=100, matriz_d=None):
         d_max = matriz_d["-".join(sorted([u, v]))] if matriz_d else D
         por_enlace[f"{u}-{v}"] = max(math.ceil(dist[frozenset((u, v))] / d_max) - 1, 0)
     return sum(por_enlace.values()), por_enlace
+
+
+def rotas_divergentes(rotas_resultado, demandas, enlaces, matriz_skr, matriz_d):
+    """Recalcula os canais, os transceptores e os TRNs de cada rota pelas equações da dissertação.
+    Canais = ceil(r / menor SKR da rota), transceptores = canais x segmentos, TRNs = segmentos - 1 por enlace.
+    Retorna as rotas em que algum valor da API é diferente."""
+    dist = {frozenset((u, v)): w for u, v, w in enlaces}
+    taxa = {(a, b): r for a, b, r in demandas}
+    divergentes = []
+    for r in rotas_resultado:
+        caminho, api = r["path"], r["allocation"]
+        saltos = list(zip(caminho, caminho[1:]))
+        chaves = ["-".join(sorted(s)) for s in saltos]
+        canais = math.ceil(taxa[caminho[0], caminho[-1]] / min(matriz_skr[c] for c in chaves))
+        segmentos = [math.ceil(dist[frozenset(s)] / matriz_d[c]) for s, c in zip(saltos, chaves)]
+        esperado = (canais, canais * sum(segmentos), sum(segmentos) - len(segmentos))
+        if (api["wavelengths"], api["transceivers"], api["trns"]) != esperado:
+            divergentes.append("-".join(caminho))
+    return divergentes

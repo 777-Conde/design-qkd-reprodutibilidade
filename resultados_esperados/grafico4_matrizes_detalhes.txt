@@ -1,7 +1,8 @@
-Total de TRNs na rede: valor da plataforma x equação da dissertação, com D e SKR diferentes em cada enlace
+Valores da plataforma x equações da dissertação, com D e SKR diferentes em cada enlace
+Conferidos: total de TRNs na rede e, em cada rota, canais, transceptores e TRNs
 S = SPSR-Q (caminho mais curto) | B = BLSA-Q (balanceamento de carga) | S / B = valor de cada uma
 
-CENÁRIOS (plataforma = equação, quando os dois valores são iguais)
+CENÁRIOS (total de TRNs na rede: plataforma = equação, quando os dois valores são iguais)
 Rede            Semente  Pares  Conversão  Demandas   S: plataf. / eq.   B: plataf. / eq.
 Rede de 6 nós         0    30%        não        14            18 / 18            16 / 16
 Rede de 6 nós         0    30%        sim        10            12 / 12            16 / 16
@@ -124,5 +125,6 @@ Brasileira            2    30%        sim        39          349 / 349          
 Brasileira            2   100%        não       132          518 / 518          518 / 518
 Brasileira            2   100%        sim       132          552 / 552          552 / 552
 
-Cenários: 120 | Divergências entre a plataforma e a equação: 0 | S e B com totais diferentes entre si: 72
+Cenários: 120 | Rotas conferidas: 28986 | Divergências entre a plataforma e as equações: 0
+Cenários em que S e B têm totais de TRNs diferentes entre si: 72
 S e B podem ter totais diferentes entre si porque usam enlaces diferentes. Isso não é erro.
